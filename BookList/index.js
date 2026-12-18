@@ -69,10 +69,18 @@ function addlocalstorage(pustak){
 
 }
 
-booklist.addEventListener("click",function(e){
-    if(e.target.classList.contains("delete")){
-        booklist.removeChild(e.target.parentElement.parentElement)
+function deleteBook(kitab){
+let book =JSON.parse(localStorage.getItem("books"));
 
-    
-    }
+let updatedBooks=book.filter(
+    (item)=>book.title!==kitab.title
+)
+localStorage.setItem("books", JSON.stringify(updatedBooks))
+}
+
+
+booklist.addEventListener("click",()=>{
+ deleteBook(kitab)
 })
+    
+
